@@ -1,0 +1,24 @@
+{
+  "name": "buyok-ai-prototype",
+  "version": "1.0.0",
+  "description": "BUY:OK AI 소비 의사결정 코치 웹 프로토타입",
+  "main": "api/analyze.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vercel dev",
+    "build": "echo 'No build step required for static frontend & serverless API'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.48.1",
+    "dotenv": "^16.4.7",
+    "openai": "^4.85.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "vercel": "^41.2.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

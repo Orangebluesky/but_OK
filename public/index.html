@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BUY:OK — AI 소비 의사결정 코치</title>
+  <meta name="description" content="얼마를 썼는지가 아니라, 지금 이 소비를 해도 되는지 알려주는 20대 청년을 위한 AI 소비 코치. 목표를 지키며 합리적인 지출 타이밍과 대안을 제시합니다.">
+  <meta name="theme-color" content="#2F6BFF">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BUY:OK — AI 소비 의사결정 코치">
+  <meta property="og:description" content="지금 이 소비를 해도 될까? 당신의 재정 목표를 지키는 현명한 선택을 도와드립니다.">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 스마트폰 외곽 디바이스 목업 래퍼 -->
+  <div class="phone-wrapper">
+    <div class="phone-device">
+      
+      <!-- 1. 스마트폰 상단 노치 / 다이나믹 아일랜드 -->
+      <div class="phone-notch"></div>
+
+      <!-- 2. 스마트폰 상태바 (시간, 와이파이, 배터리) -->
+      <div class="phone-status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <span>📶</span>
+          <span>5G</span>
+          <span>🔋</span>
+        </div>
+      </div>
+
+      <!-- 3. 스마트폰 터치 화면 스크롤 영역 -->
+      <main class="phone-screen">
+        
+        <!-- App Header & Navigation -->
+        <header class="app-header">
+          <a href="/" class="logo" aria-label="BUY:OK 홈으로 이동">
+            BUY<span>:OK</span>
+          </a>
+          <span class="tagline">목표를 지키는 AI 소비 코치</span>
+        </header>
+
+        <!-- Stepper Navigation -->
+        <nav class="stepper-nav" aria-label="진행 단계">
+          <div class="step-item active" data-step="1">
+            <span class="step-num">1</span>
+            <span class="step-text">목표 선택</span>
+          </div>
+          <div class="step-item" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-text">재정 입력</span>
+          </div>
+          <div class="step-item" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-text">구매 희망</span>
+          </div>
+          <div class="step-item" data-step="5">
+            <span class="step-num">4</span>
+            <span class="step-text">분석 결과</span>
+          </div>
+        </nav>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Step 1: 목표 유형 선택 -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="step-section-1" class="card-section" aria-labelledby="step1-heading">
+          <div>
+            <h1 id="step1-heading" class="section-title">소비 목표를 선택해 주세요</h1>
+            <p class="section-desc">목표 유형에 따라 같은 지출도 다른 의미를 가져요.</p>
+          </div>
+
+          <div class="goals-grid">
+            <div class="goal-card selected" data-profile="saving" role="button" tabindex="0">
+              <span class="check-icon">✓</span>
+              <span class="goal-icon">💰</span>
+              <h2 class="goal-title">저축형</h2>
+              <p class="goal-desc">미래 현금 여유와 저축목표 보존 우선</p>
+            </div>
+
+            <div class="goal-card" data-profile="self_development" role="button" tabindex="0">
+              <span class="check-icon">✓</span>
+              <span class="goal-icon">📚</span>
+              <h2 class="goal-title">자기개발형</h2>
+              <p class="goal-desc">교육·장비 지출의 성장 효율성 중시</p>
+            </div>
+
+            <div class="goal-card" data-profile="travel" role="button" tabindex="0">
+              <span class="check-icon">✓</span>
+              <span class="goal-icon">✈️</span>
+              <h2 class="goal-title">여행중심형</h2>
+              <p class="goal-desc">여행 자금을 해치지 않는 소비 선택</p>
+            </div>
+
+            <div class="goal-card" data-profile="marriage" role="button" tabindex="0">
+              <span class="check-icon">✓</span>
+              <span class="goal-icon">💍</span>
+              <h2 class="goal-title">결혼준비형</h2>
+              <p class="goal-desc">중장기 목돈 목표를 보존하는 소비</p>
+            </div>
+          </div>
+
+          <div class="btn-container" style="justify-content: flex-end;">
+            <button id="btn-next-step-1" class="btn btn-primary">
+              다음 단계로 →
+            </button>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Step 2: 재정 정보 입력 -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="step-section-2" class="card-section" style="display: none;" aria-labelledby="step2-heading">
+          <div>
+            <h2 id="step2-heading" class="section-title">월 재정 상황 입력</h2>
+            <p class="section-desc">정확한 소비 여력 계산을 위해 입력해 주세요.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-income" class="form-label">
+                월 평균 소득 <span style="color: var(--primary);">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="input-income" class="form-input" placeholder="예: 2800000" value="2800000" min="0" step="10000">
+                <span class="currency-unit">원</span>
+              </div>
+              <span class="form-hint">세후 실수령액 기준</span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-expense" class="form-label">
+                지난달 총 지출 <span style="color: var(--primary);">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="input-expense" class="form-input" placeholder="예: 1850000" value="1850000" min="0" step="10000">
+                <span class="currency-unit">원</span>
+              </div>
+              <span class="form-hint">주거, 고정비, 생활비 포함 총액</span>
+            </div>
+
+            <div class="form-group">
+              <label for="input-goal" class="form-label">
+                보호할 목표 저축액
+                <span class="optional">(선택)</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="input-goal" class="form-input" placeholder="예: 500000" value="500000" min="0" step="10000">
+                <span class="currency-unit">원</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 실시간 여유금 미리보기 -->
+          <div style="padding: 12px 14px; background: var(--bg-app); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 600; font-size: 0.813rem; color: var(--text-sub);">월 기본 예상 여유금</span>
+            <span id="preview-base-surplus" style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.125rem; color: var(--primary);">
+              450,000원
+            </span>
+          </div>
+
+          <div class="btn-container">
+            <button id="btn-prev-step-2" class="btn btn-secondary">
+              ← 이전
+            </button>
+            <button id="btn-next-step-2" class="btn btn-primary">
+              다음 →
+            </button>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Step 3: 사고 싶은 항목 입력 -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="step-section-3" class="card-section" style="display: none;" aria-labelledby="step3-heading">
+          <div>
+            <h2 id="step3-heading" class="section-title">사고 싶은 항목 정보</h2>
+            <p class="section-desc">지금 고민 중인 항목의 가격과 이유를 입력하세요.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-purchase-name" class="form-label">
+                사고 싶은 항목명 <span style="color: var(--primary);">*</span>
+              </label>
+              <input type="text" id="input-purchase-name" class="form-input" placeholder="예: 태블릿, 운동화 등" maxlength="80">
+            </div>
+
+            <div class="form-group">
+              <label for="input-purchase-amount" class="form-label">
+                가격 (원) <span style="color: var(--primary);">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input type="number" id="input-purchase-amount" class="form-input" placeholder="예: 890000" min="0" step="1000">
+                <span class="currency-unit">원</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="input-purchase-reason" class="form-label">
+                구매 목적 및 이유
+                <span class="optional">(선택)</span>
+              </label>
+              <textarea id="input-purchase-reason" class="form-textarea" rows="2" placeholder="예: 자격증 공부용 필기와 강의 청강이 필요해서 등" maxlength="500"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="select-needed-by" class="form-label">
+                필요 시점
+              </label>
+              <select id="select-needed-by" class="form-select">
+                <option value="immediately">지금 당장 필요해요</option>
+                <option value="within_1_month">1개월 이내 필요해요</option>
+                <option value="within_3_months" selected>3개월 이내 필요해요</option>
+                <option value="not_urgent">급하지 않아요</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-container">
+            <button id="btn-prev-step-3" class="btn btn-secondary">
+              ← 이전
+            </button>
+            <button id="btn-submit-analysis" class="btn btn-primary" style="background: linear-gradient(135deg, #2F6BFF 0%, #1A54E1 100%);">
+              🤖 AI 코치 분석 시작
+            </button>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Step 4: 로딩 화면 -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="step-section-4" class="card-section" style="display: none;" aria-live="polite">
+          <div class="loading-box">
+            <div class="pulse-loader">
+              🤖
+            </div>
+            
+            <div>
+              <h2 class="section-title">AI 코치 분석 중</h2>
+              <p class="section-desc">정교한 소비 여력 계산 및 대안 탐색 중입니다.</p>
+            </div>
+
+            <div class="loading-steps">
+              <div id="loading-step-1" class="loading-step-item active">
+                <span>1</span> 소비 여력 및 잔여 버퍼 정교 계산...
+              </div>
+              <div id="loading-step-2" class="loading-step-item">
+                <span>2</span> 목표 영향도 및 대기 필요 시점 측정...
+              </div>
+              <div id="loading-step-3" class="loading-step-item">
+                <span>3</span> 만족도가 비슷한 가성비 대안 탐색...
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------------------------------------------------------------- -->
+        <!-- Step 5: 결과 대시보드 -->
+        <!-- ---------------------------------------------------------------- -->
+        <section id="step-section-5" class="card-section" style="display: none;" aria-labelledby="step5-heading">
+          <h2 id="step5-heading" class="section-title">소비 분석 결과</h2>
+
+          <!-- Hero Result -->
+          <div class="result-hero">
+            <div class="gauge-wrapper">
+              <svg class="gauge-circle" viewBox="0 0 160 160">
+                <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                <circle id="gauge-progress-circle" class="gauge-progress" cx="80" cy="80" r="70" />
+              </svg>
+              <div class="gauge-text">
+                <span id="gauge-score-value" class="gauge-score">72%</span>
+                <span class="gauge-label">지출 합리성 지수</span>
+              </div>
+            </div>
+
+            <div class="hero-info">
+              <span id="result-badge" class="badge badge-conditional">조건부 가능</span>
+              <div id="result-timeline" class="timeline-highlight">약 2개월 후 추천</div>
+              <div id="result-ai-summary" class="ai-summary-box">
+                현재 구매 시 이번 달 생활 여유금이 크게 줄어들 수 있습니다. 목표 저축액을 지키려면 2개월 정도 모은 후 구매하는 편이 재정적으로 안정적입니다.
+              </div>
+            </div>
+          </div>
+
+          <!-- 정량 Metrics 3가지 카드 -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="title">월 기본 예상 여유금</span>
+              <span id="metric-base-surplus" class="value">450,000원</span>
+            </div>
+            <div class="metric-card">
+              <span class="title">구매 후 예상 잔여금</span>
+              <span id="metric-after-purchase" class="value">-440,000원</span>
+            </div>
+            <div class="metric-card">
+              <span class="title">안전 구매 대기 기간</span>
+              <span id="metric-months-needed" class="value">약 2개월 대기</span>
+            </div>
+          </div>
+
+          <!-- 결과 근거 이유 목록 -->
+          <div style="padding: 14px; background: var(--bg-app); border-radius: var(--radius-md);">
+            <h3 style="font-size: 0.875rem; font-weight: 700; margin-bottom: 6px;">📌 왜 이런 결과가 나왔나요?</h3>
+            <ul id="result-reasons-list" style="list-style: none; padding-left: 0;">
+              <li style="color: var(--text-sub); font-size: 0.813rem;">• 분석 결과를 불러오는 중입니다.</li>
+            </ul>
+          </div>
+
+          <!-- 대안 카드 섹션 -->
+          <div>
+            <h3 style="font-size: 0.938rem; font-weight: 700; margin-bottom: 10px;">💡 비슷한 만족감을 주는 절약 대안 3선</h3>
+            <div id="result-alternatives-list" class="alternatives-list">
+              <!-- JS 동적 바인딩 -->
+            </div>
+          </div>
+
+          <!-- 동기부여 문구 및 추천 링크 -->
+          <div class="motivation-box">
+            <div id="result-motivation-quote" class="motivation-quote">
+              “원하는 것을 포기하는 대신, 더 좋은 타이밍을 선택해 보세요.”
+            </div>
+            <div id="result-content-links" class="content-links">
+              <!-- JS 동적 바인딩 -->
+            </div>
+          </div>
+
+          <div class="disclaimer-notice">
+            ℹ️ 본 결과는 개인 소비계획을 돕기 위한 참고 정보이며 전문 금융자문이 아닙니다.
+          </div>
+
+          <div class="btn-container" style="justify-content: center;">
+            <button id="btn-restart" class="btn btn-primary">
+              🔄 다른 소비 분석하기
+            </button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- 4. 스마트폰 하단 홈 바 (Home Indicator) -->
+      <div class="phone-home-indicator"></div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/state.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
